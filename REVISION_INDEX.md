@@ -3,8 +3,8 @@
 **Repository:** `java-senior-comeback-6-weeks`  
 **Java:** JDK 21  
 **Roadmap:** 6 weeks / 42 learning milestones  
-**Current milestone:** Day 9 — Gradle with Kotlin DSL (implementation and build verification completed)  
-**Next milestone:** Day 9 Git finalization, then Day 10 — JUnit 5
+**Current milestone:** Day 10 — JUnit 5, Mockito and SOLID (hands-on complete; 25 tests passing)
+**Next milestone:** Day 10 Git finalization, then Day 11 — Mockito review / remaining exercises
 
 ## Week 1 — Core Java and Modern Java
 
@@ -467,6 +467,96 @@ Observed: `BUILD SUCCESSFUL in 7s`, `9 actionable tasks: 9 up-to-date`. Root exe
 **Revision status:** Implementation and build verification completed; Git finalization pending.  
 **Next milestone:** Day 10 — JUnit 5 and parameterized testing.
 
+## Day 10 — JUnit 5, Mockito and SOLID
+
+**Project:** `week-02-build-testing/day-10-junit5/`
+**Java:** JDK 21
+**Gradle:** 9.6.0 (Gradle Wrapper, Kotlin DSL)
+**Status:** JUnit 5 and introductory Mockito hands-on complete; 25 test invocations passed with zero failures. Git commit/push pending.
+**Verification:** Gradle HTML test report checked on 15 November 2026.
+
+### Source Files
+
+- `src/main/java/com/tranquilonjoe/day10/OrderService.java` — order total/validation logic plus payment delegation.
+- `src/main/java/com/tranquilonjoe/day10/PaymentGateway.java` — mockable payment dependency interface.
+- `src/test/java/com/tranquilonjoe/day10/OrderServiceTest.java` — JUnit 5 exercises (20 test invocations).
+- `src/test/java/com/tranquilonjoe/day10/OrderServiceMockitoTest.java` — Mockito exercises (5 test methods).
+- `build.gradle.kts` — JUnit Jupiter and Mockito test dependencies.
+
+All paths above are relative to the Day 10 project directory.
+
+### JUnit 5 Concepts and Exercises
+
+- [x] `@Test`, assertion methods and exception assertions (`assertThrows`).
+- [x] Test lifecycle methods and annotations, including setup/teardown behaviour.
+- [x] Parameterized tests with `@ValueSource`, `@CsvSource` and `@MethodSource`.
+- [x] Grouped assertions with `assertAll` and time limits with `assertTimeout`.
+- [x] `@Nested`, `@DisplayName`, `@Tag` and `@Disabled` experiments.
+- [x] Gradle test execution and HTML report inspection.
+- [x] Explored deliberately failing/disabled tests, then restored a green suite.
+
+### Mockito Concepts and Exercises
+
+- [x] `mock()` and `@Mock`; Mockito's unstubbed return values, including `void`.
+- [x] `@ExtendWith(MockitoExtension.class)` and `@InjectMocks` constructor injection.
+- [x] Real system under test versus mocked dependency; test isolation.
+- [x] `when(...).thenReturn(...)` for successful and declined payments.
+- [x] `thenThrow(...)` and `assertThrows(...)` for propagated gateway exceptions.
+- [x] `verify(...)`, `times(1)`, `never()`, `anyDouble()` and `verifyNoInteractions(...)`.
+- [x] `ArgumentCaptor<Double>` to inspect the amount passed to the gateway.
+- [x] Conceptually compared `@Spy` with `@Mock`, and `when().thenReturn()` with `doReturn().when()` for spies.
+- [x] Conceptually covered `doNothing()` and `doThrow()` for void methods.
+
+### SOLID Design Principles — Conceptual Review
+
+- [x] SRP — separate independently changing responsibilities.
+- [x] OCP — extend payment processing without unnecessarily modifying clients; discussed switch versus registry-backed factory.
+- [x] LSP — implementations must honour their abstraction's behavioural contract.
+- [x] ISP — separate payment and refund capabilities rather than forcing unsupported methods.
+- [x] DIP — service depends on a `PaymentGateway`/repository abstraction rather than a concrete implementation.
+- [x] Differentiated dependency inversion from dependency injection.
+
+### Verified Test Results
+
+| Test class | Test invocations | Failures |
+|---|---:|---:|
+| `OrderServiceTest` | 20 | 0 |
+| `OrderServiceMockitoTest` | 5 | 0 |
+| **Total** | **25** | **0** |
+
+Test reports showed **100% success**. Verified command (from `day-10-junit5/`):
+
+```bash
+./gradlew test
+```
+
+HTML report: `build/reports/tests/test/index.html` (generated output, not committed).
+
+### Important Interview and Revision Points
+
+- A unit test executes the real business logic and substitutes external dependencies with mocks.
+- `@InjectMocks` creates/injects a real object; it does not mock the class under test.
+- Mockito's unstubbed primitive `boolean` result is `false`; an unstubbed `void` method does nothing.
+- Stubbing controls a dependency's response; assertions check the result; verification checks recorded interactions.
+- `verify(gateway, never()).charge(anyDouble())` rejects charge calls, while `verifyNoInteractions(gateway)` rejects all mock interactions.
+- A passing `assertThrows` alone doesn't prove that the gateway was never contacted before the exception.
+- Spy methods are real by default; `doReturn().when()` avoids executing a spy method during stubbing.
+- Argument capture can detect incorrect values sent downstream even when a stubbed gateway returns success.
+- A gateway timeout doesn't prove a payment failed; real systems require idempotency/reconciliation strategies.
+- The temporary no-argument `OrderService` constructor permits a null gateway to preserve older tests; revisit a required-dependency design during the Spring Boot module.
+
+### Remaining Work and Git Checkpoint
+
+- [x] JUnit 5 and introductory Mockito practical tests verified.
+- [x] SOLID conceptual discussion completed.
+- [ ] Optional deeper Mockito exercises: `@Spy` hands-on, void-method exceptions, complex-object captors, and multiple-dependency injection.
+- [ ] Day 10 Git commit and push; record the actual commit hash after completing them.
+- [ ] Revisit Spring-managed bean wiring and application/integration tests when the Spring Boot and Testcontainers milestones arrive.
+
+**Git commit:** Pending.
+**Revision status:** Hands-on and test verification completed; Git finalization pending.
+**Next milestone:** Day 11 — Mockito review / remaining exercises, then Day 12 — Testcontainers.
+
 ## Roadmap Alignment and Coverage Tracking
 
 **Master syllabus:** Original six-week Senior Java Developer Comeback Roadmap.
@@ -493,8 +583,8 @@ Observed: `BUILD SUCCESSFUL in 7s`, `9 actionable tasks: 9 up-to-date`. Root exe
 
 - [x] Original Day 8 — Maven and dependency management (completed as actual Day 6; commit `851bebb`)
 - [x] Day 9 — Gradle, Kotlin DSL and Maven-to-Gradle conversion (build verified; commit/push pending)
-- [ ] Day 10 — JUnit 5 and parameterized testing
-- [ ] Day 11 — Mockito, mocks, stubs and spies
+- [x] Day 10 — JUnit 5 and parameterized testing (25 invocations passing; commit/push pending)
+- [ ] Day 11 — Mockito, mocks, stubs and spies (introductory Mockito exercises completed early in Day 10; additional practical coverage pending)
 - [ ] Day 12 — Testcontainers and database integration testing
 - [ ] Day 13 — GitHub Actions and Jenkins CI/CD fundamentals
 - [ ] Day 14 — Integrated build, testing and CI mini-project
