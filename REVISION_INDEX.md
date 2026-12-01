@@ -2,9 +2,9 @@
 
 **Repository:** `java-senior-comeback-6-weeks`  
 **Java:** JDK 21  
-**Roadmap:** 6 weeks / 42 learning milestones  
-**Current milestone:** Day 10 — JUnit 5, Mockito and SOLID (hands-on complete; 25 tests passing)
-**Next milestone:** Day 10 Git finalization, then Day 11 — Mockito review / remaining exercises
+**Roadmap:** 6 weeks / 42 learning milestones
+**Current milestone:** Day 11 — Advanced Mockito (implementation and regression verified; Git finalization pending)
+**Next milestone:** Day 11 Git finalization, then Day 12 — Testcontainers
 
 ## Week 1 — Core Java and Modern Java
 
@@ -472,7 +472,7 @@ Observed: `BUILD SUCCESSFUL in 7s`, `9 actionable tasks: 9 up-to-date`. Root exe
 **Project:** `week-02-build-testing/day-10-junit5/`
 **Java:** JDK 21
 **Gradle:** 9.6.0 (Gradle Wrapper, Kotlin DSL)
-**Status:** JUnit 5 and introductory Mockito hands-on complete; 25 test invocations passed with zero failures. Git commit/push pending.
+**Status:** Completed, committed and pushed; 25 test invocations passed with zero failures.
 **Verification:** Gradle HTML test report checked on 15 November 2026.
 
 ### Source Files
@@ -549,13 +549,234 @@ HTML report: `build/reports/tests/test/index.html` (generated output, not commit
 
 - [x] JUnit 5 and introductory Mockito practical tests verified.
 - [x] SOLID conceptual discussion completed.
-- [ ] Optional deeper Mockito exercises: `@Spy` hands-on, void-method exceptions, complex-object captors, and multiple-dependency injection.
-- [ ] Day 10 Git commit and push; record the actual commit hash after completing them.
+- [x] Deeper Mockito exercises completed during Day 11: spies, void methods, complex captors and multiple dependencies.
+- [x] Day 10 Git commit and push completed (`f9f4d4b`).
 - [ ] Revisit Spring-managed bean wiring and application/integration tests when the Spring Boot and Testcontainers milestones arrive.
 
+**Git commit:** `f9f4d4b`
+**Revision status:** Completed, committed and pushed; targeted revision remains available.
+**Next milestone:** Day 11 — Advanced Mockito, then Day 12 — Testcontainers.
+
+## Day 11 — Advanced Mockito
+
+**Project:** `week-02-build-testing/day-10-junit5/`
+**Package:** `com.tranquilonjoe.day10`
+**Java:** JDK 21
+**Gradle:** 9.6.0
+**Status:** Technical learning, practical implementation, interview revision and full regression completed; Git finalization pending.
+**Verification:** 1 December 2026, 18:09:12 IST.
+
+### Architecture and Source Files
+
+All paths are relative to the existing Day 10 project.
+
+**Production files (`src/main/java/com/tranquilonjoe/day10/`):**
+
+- `NotificationService.java` — void notification dependency.
+- `NotificationRequest.java` — notification request record.
+- `OrderNotificationService.java` — constructs and delegates notification requests.
+- `Order.java` — order record containing ID, email and BigDecimal amount.
+- `OrderRepository.java` — persistence abstraction.
+- `OrderProcessingResult.java` — explicit business outcomes.
+- `TransientNotificationException.java` — retryable notification failure.
+- `OrderProcessingService.java` — payment, persistence and bounded notification retry orchestration.
+- Existing `PaymentGateway.java` reused from Day 10.
+
+**Test files (`src/test/java/com/tranquilonjoe/day10/`):**
+
+- `MockitoSpyTest.java`
+- `NotificationServiceMockitoTest.java`
+- `OrderNotificationServiceTest.java`
+- `ArgumentCaptorReferenceTest.java`
+- `OrderProcessingServiceTest.java`
+- `MockitoStrictStubbingTest.java`
+
+### Concepts and Practical Exercises Completed
+
+- [x] Mockito fundamentals and default return values.
+- [x] Mock versus Spy; real methods and partial mocking.
+- [x] `when().thenReturn()` versus `doReturn().when()`.
+- [x] Void methods: `doNothing()`, `doThrow()` and `doAnswer()`.
+- [x] Null handling: `anyString()`, `nullable()` and argument matchers.
+- [x] Consecutive stubbing and temporary failure simulation.
+- [x] Complex-object ArgumentCaptor and `@Captor`.
+- [x] `getValue()` versus `getAllValues()`.
+- [x] Mutable object references versus invocation-time snapshots.
+- [x] Java pass-by-value and reference reassignment.
+- [x] Multiple mocked dependencies and constructor injection.
+- [x] Bounded notification retries with transient exception handling.
+- [x] Payment rejection, payment exception and persistence failure.
+- [x] Notification retry exhaustion and non-transient failures.
+- [x] `InOrder` verification and skipped interactions.
+- [x] Global versus ordered `verifyNoMoreInteractions()`.
+- [x] STRICT_STUBS, WARN and LENIENT strictness concepts.
+- [x] Intentional `UnnecessaryStubbingException` demonstration.
+- [x] Intentional `PotentialStubbingProblem` demonstration.
+- [x] Narrowly scoped lenient stubbing.
+- [x] Exact argument stubbing versus broad matchers.
+- [x] Automatic verification versus explicit invocation counting.
+- [x] Production scenarios and senior developer interview revision.
+- [x] Full regression testing: 59 passed, zero failures or skipped.
+
+### Verified Regression Results
+
+| Test class | Tests | Failures | Skipped |
+|---|---:|---:|---:|
+| OrderServiceTest | 20 | 0 | 0 |
+| OrderServiceMockitoTest | 5 | 0 | 0 |
+| MockitoSpyTest | 5 | 0 | 0 |
+| NotificationServiceMockitoTest | 7 | 0 | 0 |
+| OrderNotificationServiceTest | 1 | 0 | 0 |
+| ArgumentCaptorReferenceTest | 3 | 0 | 0 |
+| OrderProcessingServiceTest | 11 | 0 | 0 |
+| MockitoStrictStubbingTest | 7 | 0 | 0 |
+| **Total** | **59** | **0** | **0** |
+
+- Day 10: 25 tests.
+- Day 11: 34 new tests.
+- Combined success rate: 100%.
+- Gradle report duration: 3.454 seconds.
+- Passing tests do not imply 100% code coverage.
+
+### Revision Commands
+
+Run from `week-02-build-testing/day-10-junit5/`:
+
+```bash
+./gradlew clean test
+./gradlew test --tests "*MockitoSpyTest"
+./gradlew test --tests "*NotificationServiceMockitoTest"
+./gradlew test --tests "*OrderNotificationServiceTest"
+./gradlew test --tests "*ArgumentCaptorReferenceTest"
+./gradlew test --tests "*OrderProcessingServiceTest"
+./gradlew test --tests "*MockitoStrictStubbingTest"
+explorer.exe "$(cygpath -w "$PWD/build/reports/tests/test/index.html")"
+```
+
+### Important Interview and Revision Points
+
+#### Mocks, Spies and Stubbing
+
+- Mocks use configured or default answers; spies execute real methods by default.
+- `when(spy.method())` may execute the real method during stubbing.
+- `doReturn().when(spy)` avoids that real method execution.
+- Unstubbed boolean methods return false with standard Mockito defaults.
+- Unstubbed void methods do nothing but record interactions.
+- Verification proves invocation, not successful completion.
+- `anyString()` does not match null; `nullable(String.class)` does.
+- When using argument matchers, all arguments must be supplied through matchers.
+- Consecutive stubbing repeats the last configured answer after earlier answers are consumed.
+
+#### ArgumentCaptor and Java References
+
+- Java always passes arguments by value, including object reference values.
+- Mockito records object references rather than deep-copying invocation arguments.
+- ArgumentCaptor captures references from recorded invocations.
+- Mutating an object can change what previously captured references expose.
+- Reassigning a local reference does not change previously recorded references.
+- `doAnswer()` can extract immutable values or create snapshots at invocation time.
+- `getValue()` returns the last captured argument.
+- `getAllValues()` returns all captured arguments.
+- Records provide shallow immutability, not automatic deep immutability.
+
+#### Multiple Dependencies and Retry Logic
+
+- Verify that payment and persistence are not repeated during notification retries.
+- Three maximum attempts means one initial attempt and two retries.
+- Retry only failures classified as transient.
+- Non-transient notification exceptions propagate in the current implementation.
+- Payment rejection prevents persistence and notification.
+- Persistence failure prevents notification but does not undo external payment.
+- A timeout does not prove that an external operation failed.
+
+#### InOrder and Interaction Verification
+
+- Ordinary `verify()` does not enforce chronological invocation order.
+- `InOrder` verifies selected interactions in chronological order.
+- Ordered verification may skip earlier interactions.
+- Ordered `verifyNoMoreInteractions()` checks for remaining interactions after the last verified position.
+- Global `verifyNoMoreInteractions()` checks remaining unverified interactions across the supplied mocks.
+
+#### Strict Stubbing
+
+- STRICT_STUBS detects unused stubs and certain argument mismatches.
+- UnnecessaryStubbingException is typically reported during test cleanup.
+- PotentialStubbingProblem can be thrown during a mismatched invocation.
+- Not every unmatched invocation necessarily triggers PotentialStubbingProblem.
+- Leniency suppresses strict validation but does not change argument matching.
+- Prefer narrowly scoped leniency over disabling strictness for entire classes.
+- Matching strict stub invocations are automatically marked as verified.
+- `verifyNoMoreInteractions()` does not enforce invocation counts.
+- Explicit `verify(mock, times(n))` checks matching invocation counts.
+- Exact argument verification and total invocation verification serve different purposes.
+- Broad stubbing combined with broad verification can hide incorrect business values.
+
+### Priority Revision Checklist
+
+- [ ] HIGH — Java pass-by-value, object mutation and reference reassignment.
+- [ ] HIGH — ArgumentCaptor reference retention versus deep copies.
+- [ ] HIGH — Invocation-time snapshots using doAnswer().
+- [ ] HIGH — Stubbing versus assertion versus verification.
+- [ ] HIGH — Automatic verification versus explicit invocation counts.
+- [ ] HIGH — Exact argument verification versus broad matchers.
+- [ ] HIGH — InOrder cursor behaviour and skipped interactions.
+- [ ] HIGH — Mockito default return values.
+- [ ] NORMAL — Mock versus Spy and when() versus doReturn().
+- [ ] NORMAL — Null handling and argument matchers.
+- [ ] NORMAL — Consecutive stubbing and bounded retries.
+- [ ] NORMAL — Strict and lenient stubbing.
+
+### Production Scenarios Reviewed
+
+- [x] Payment timeout, idempotency keys and reconciliation.
+- [x] Duplicate payment prevention and invocation-count testing.
+- [x] Unit tests versus integration and contract testing.
+- [x] Database persistence failure after successful external payment.
+- [x] Local transactions versus distributed business transactions.
+- [x] Saga and compensating operations.
+- [x] Notification failure and application restart recovery.
+- [x] Transactional Outbox Pattern and idempotent consumers.
+- [x] Four production scenario interview questions answered correctly.
+
+### Known Implementation Limitations
+
+These are deliberate learning-scope limitations, not Day 11 blockers.
+
+- PaymentGateway retains the Day 10 double-based interface; BigDecimal conversion can lose precision.
+- No payment idempotency, payment status tracking or reconciliation.
+- No compensation or Saga implementation for persistence failures.
+- Notification retries are synchronous and in memory.
+- No retry backoff, jitter or persistent retry state.
+- No crash recovery or Transactional Outbox.
+- No real database, message broker or payment provider integration.
+- Mockito tests do not establish actual database transaction atomicity or provider-side deduplication.
+
+### Deferred Hands-on Work
+
+Revisit during Spring Boot and Microservices milestones:
+
+- [ ] BigDecimal-based payment contracts.
+- [ ] Payment idempotency keys and duplicate-request handling.
+- [ ] Payment status tracking and reconciliation.
+- [ ] Saga and compensating operations.
+- [ ] Retry policies with backoff, jitter and timeouts.
+- [ ] Transactional Outbox with atomic database persistence.
+- [ ] Event publishing and idempotent consumers.
+- [ ] Integration tests for transaction rollback and external dependency contracts.
+
+### Day 11 Finalization
+
+- [x] Required technical concepts completed.
+- [x] All 34 new practical tests passed.
+- [x] Production scenarios and interview revision completed.
+- [x] Full regression: 59 tests passed.
+- [x] Revision index updated (replacement prepared; local installation pending).
+- [ ] Git commit and push.
+- [ ] Record actual Day 11 commit hash.
+
 **Git commit:** Pending.
-**Revision status:** Hands-on and test verification completed; Git finalization pending.
-**Next milestone:** Day 11 — Mockito review / remaining exercises, then Day 12 — Testcontainers.
+**Revision status:** Implementation, interview revision and regression verified; priority revision topics recorded.
+**Next milestone:** Day 12 — Testcontainers and database integration testing.
 
 ## Roadmap Alignment and Coverage Tracking
 
@@ -583,8 +804,8 @@ HTML report: `build/reports/tests/test/index.html` (generated output, not commit
 
 - [x] Original Day 8 — Maven and dependency management (completed as actual Day 6; commit `851bebb`)
 - [x] Day 9 — Gradle, Kotlin DSL and Maven-to-Gradle conversion (build verified; commit/push pending)
-- [x] Day 10 — JUnit 5 and parameterized testing (25 invocations passing; commit/push pending)
-- [ ] Day 11 — Mockito, mocks, stubs and spies (introductory Mockito exercises completed early in Day 10; additional practical coverage pending)
+- [x] Day 10 — JUnit 5 and parameterized testing (25 invocations passing; committed and pushed: `f9f4d4b`)
+- [x] Day 11 — Advanced Mockito (34 new tests; 59 combined regression tests passing; Git finalization pending)
 - [ ] Day 12 — Testcontainers and database integration testing
 - [ ] Day 13 — GitHub Actions and Jenkins CI/CD fundamentals
 - [ ] Day 14 — Integrated build, testing and CI mini-project
@@ -596,6 +817,7 @@ HTML report: `build/reports/tests/test/index.html` (generated output, not commit
 - [ ] HikariCP connection-pool saturation
 - [ ] Downstream API timeouts and concurrency limits
 - [ ] Revisit outstanding production scenarios identified during revision
+- [ ] Day 11 deferred production exercises: payment idempotency, reconciliation, Saga, retry policies, Transactional Outbox and idempotent consumers.
 
 ### Progress Verification Rules
 
